@@ -175,7 +175,7 @@ function localRows() {
 
 // 첫 화면에서 입력한 정보
 let player = {};
-const FIELDS = ["school","klass","nick"];
+const FIELDS = ["nick"];
 try {
   const saved = JSON.parse(localStorage.getItem("hubblePlayer") || "{}");
   FIELDS.forEach(k => { if (saved[k]) $(k).value = saved[k]; });
@@ -201,7 +201,7 @@ function startChallenge() {
   FIELDS.forEach(k => $(k).value = $(k).value.trim());
   trimName();
   if (!$("player").reportValidity()) return;
-  player = {school:$("school").value, klass:$("klass").value, nick:$("nick").value};
+  player = {nick:$("nick").value};
   try { localStorage.setItem("hubblePlayer", JSON.stringify(player)); } catch (e) {}
   start(false);
 }
@@ -266,7 +266,7 @@ async function showRank(mode) {
     $("rankMsg").textContent = !rows.length ? "아직 기록이 없어요." : RANKING_URL ? "" : "이 기기에 저장된 기록이에요.";
     rows.forEach((r, i) => {
       const tr = document.createElement("tr");
-      [i + 1, `${r.school} ${r.klass}`, r.nick, r.score].forEach(v => {
+      [i + 1, r.nick, r.score].forEach(v => {
         const td = document.createElement("td");
         td.textContent = v;
         tr.append(td);
