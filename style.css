@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#080b1a;color:#eef0ff;font-family:"Noto Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;min-height:100vh;line-height:1.5}
+body{margin:0;background:#080b1a;color:#eef0ff;font-family:"Pretendard Variable",Pretendard,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;min-height:100vh;line-height:1.5}
 main{max-width:520px;margin:0 auto;padding:16px;text-align:center}
 h1{font-size:1.5rem;margin:12px 0 4px}h2{font-size:1rem;margin:20px 0 8px}
 .sub,.credit{color:#a7adcf}.credit{font-size:.75rem;margin:4px;min-height:1.2em}a{color:#9db8ff}
@@ -35,11 +35,10 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1p
 html{background:radial-gradient(ellipse at top,#1b2155,#080b1a 70%) fixed #080b1a}
 body{background:transparent}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-h1,h2,.primary,#count,#choices button{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400}
-h1{font-size:2rem;text-shadow:0 0 18px #8fa2ffaa}
+h1,h2,.primary,#count,#choices button{font-weight:700;letter-spacing:-.02em}
+h1{font-size:1.75rem}
 #choices button,.primary{font-size:1.15rem}
 button{transition:transform .12s,box-shadow .12s}
-button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 4px 18px #6f83ff66}
+button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 4px 12px #0006}
 button:not(:disabled):active{transform:scale(.96)}
 .link:not(:disabled):hover{box-shadow:none}
-.primary{background:linear-gradient(135deg,#4a5cf0,#9b4ae8)}

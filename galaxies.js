@@ -16,10 +16,7 @@ const GALAXIES = [
   {name:"M74", wiki:"Messier 74", type:"S", sub:"Sc"},
   {name:"M99", wiki:"Messier 99", type:"S", sub:"Sc"},
 
-  {name:"NGC 3185", wiki:"NGC 3185", type:"SB", sub:"SBa"},
-  {name:"NGC 4260", wiki:"NGC 4260", type:"SB", sub:"SBa"},
   {name:"M95", wiki:"Messier 95", type:"SB", sub:"SBb"},
-  {name:"M91", wiki:"Messier 91", type:"SB", sub:"SBb"},
   {name:"NGC 1073", wiki:"NGC 1073", type:"SB", sub:"SBc"},
   {name:"NGC 7479", wiki:"NGC 7479", type:"SB", sub:"SBc"},
   {name:"NGC 1300", wiki:"NGC 1300", type:"SB", note:"세부 분류는 SBbc예요."},

@@ -90,7 +90,7 @@ function question(id) {
     s.fails = 0;
     img.style.visibility = "visible";
     $("loading").hidden = true;
-    CHOICES[level].forEach(([v, text]) => {
+    CHOICES[level].filter(([v]) => pool().some(x => answerOf(x) === v)).forEach(([v, text]) => {
       const b = document.createElement("button");
       b.textContent = text;
       b.dataset.v = v;
