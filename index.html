@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>허블 은하 분류 게임</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="home">
+    <h1>🔭 허블 은하 분류 게임</h1>
+    <p class="sub">사진을 보고 은하의 모양을 맞혀 보세요</p>
+    <h2>난이도</h2>
+    <div class="seg" id="level">
+      <button data-v="easy" class="on">쉬움<small>4가지 모양</small></button>
+      <button data-v="hard">어려움<small>나선은하 a·b·c까지</small></button>
+    </div>
+    <button class="primary" id="startAttack">⏱ 60초 타임어택</button>
+    <button id="startPractice">📖 연습 모드</button>
+    <button id="showRank">🏆 랭킹 보기</button>
+    <details>
+      <summary>분류 방법 알아보기</summary>
+      <ul>
+        <li><b>타원은하(E)</b>: 나선팔 없이 매끈한 원이나 타원 모양</li>
+        <li><b>정상나선은하(S)</b>: 중심부에서 바로 나선팔이 뻗어 나옴</li>
+        <li><b>막대나선은하(SB)</b>: 중심의 막대 끝에서 나선팔이 뻗어 나옴</li>
+        <li><b>불규칙은하(Irr)</b>: 규칙적인 모양이 없음</li>
+        <li><b>a → b → c</b>: 중심부(팽대부)는 작아지고 나선팔은 느슨하게 풀림</li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="game" hidden>
+    <div class="bar">
+      <button class="link" id="quit">← 처음으로</button>
+      <span id="status"></span>
+    </div>
+    <div class="photo"><img id="photo" alt="분류할 은하 사진"><span id="loading">사진 불러오는 중…</span></div>
+    <p class="credit"><a id="credit" target="_blank" rel="noopener" hidden>사진 출처·라이선스</a></p>
+    <div id="choices"></div>
+    <p id="feedback" aria-live="polite"></p>
+    <button class="primary" id="next" hidden>다음 문제 →</button>
+  </section>
+
+  <section id="result" hidden>
+    <h1>결과</h1>
+    <p id="summary"></p>
+    <form id="form">
+      <label>학교 <input id="school" maxlength="20" required></label>
+      <label>반 <input id="klass" maxlength="10" required placeholder="예: 2-3"></label>
+      <label>닉네임 <input id="nick" maxlength="12" required placeholder="실명은 쓰지 마세요"></label>
+      <button class="primary" id="submit">랭킹 등록</button>
+    </form>
+    <p id="submitMsg" aria-live="polite"></p>
+    <button id="toRank">🏆 랭킹 보기</button>
+    <button class="back">처음으로</button>
+  </section>
+
+  <section id="rank" hidden>
+    <h1>🏆 랭킹 TOP 20</h1>
+    <div class="seg" id="rankLevel">
+      <button data-v="easy">쉬움</button>
+      <button data-v="hard">어려움</button>
+    </div>
+    <p id="rankMsg"></p>
+    <table><thead><tr><th>순위</th><th>학교 / 반</th><th>닉네임</th><th>점수</th></tr></thead><tbody id="rows"></tbody></table>
+    <button class="back">처음으로</button>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="galaxies.js"></script>
+<script src="images.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사진 점검</title><link rel="stylesheet" href="style.css">
+<style>main{max-width:960px}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}figure{margin:0}img{width:100%;aspect-ratio:1;object-fit:contain;background:#000}</style></head>
+<body><main><h1>사진 점검 (선생님용)</h1><p id="msg">불러오는 중…</p><div id="grid"></div></main>
+<script src="galaxies.js"></script><script src="images.js"></script>
+<script>
+loadImages(GALAXIES).then(list => {
+  document.getElementById("msg").textContent = "모양이 잘 안 보이거나 글자·도표가 있는 사진은 galaxies.js에서 빼거나 img로 바꿔 주세요.";
+  list.forEach(g => {
+    const f = document.createElement("figure"), c = document.createElement("figcaption");
+    c.textContent = `${g.name} · ${g.type}${g.sub ? " · " + g.sub : ""}`;
+    if (g.img) { const i = document.createElement("img"); i.src = g.img; i.alt = g.name; f.append(i); }
+    else c.textContent += " · 사진 없음";
+    if (g.credit) { const a = document.createElement("a"); a.href = g.credit; a.textContent = " 출처"; a.target = "_blank"; c.append(a); }
+    f.append(c);
+    document.getElementById("grid").append(f);
+  });
+}).catch(() => document.getElementById("msg").textContent = "불러오기 실패");
+</script></body></html>
