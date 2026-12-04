@@ -15,8 +15,6 @@
     <h1>🔭 허블 은하 분류 게임</h1>
     <p class="sub">사진을 보고 은하의 모양을 맞혀 보세요</p>
     <form id="player" onsubmit="return false">
-      <label>학교 <input id="school" maxlength="20" required></label>
-      <label>반 <input id="klass" maxlength="10" required placeholder="예: 2-3"></label>
       <label>이름 <input id="nick" maxlength="3" required placeholder="3글자까지" autocomplete="off"></label>
     </form>
     <h2>난이도</h2>
@@ -70,7 +68,7 @@
       <button data-v="hard">어려움</button>
     </div>
     <p id="rankMsg"></p>
-    <table><thead><tr><th>순위</th><th>학교 / 반</th><th>이름</th><th>점수</th></tr></thead><tbody id="rows"></tbody></table>
+    <table><thead><tr><th>순위</th><th>이름</th><th>점수</th></tr></thead><tbody id="rows"></tbody></table>
     <button class="back">처음으로</button>
   </section>
 </main>
@@ -78,6 +76,6 @@
 <script src="config.js"></script>
 <script src="galaxies.js"></script>
 <script src="images.js"></script>
-<script src="game.js?v=3"></script>
+<script src="game.js?v=4"></script>
 </body>
 </html>
