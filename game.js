@@ -12,7 +12,8 @@ const HINTS = {
   b:"b형: 팽대부와 나선팔이 감긴 정도가 중간이에요.",
   c:"c형: 팽대부가 작고 나선팔이 느슨하게 풀려 있어요."
 };
-const DURATION = 60000;
+const QUESTIONS = 10;        // 한 판의 문제 수
+const LIMIT = 10000;         // 문제당 제한 시간(ms)
 const $ = id => document.getElementById(id);
 let level = "easy", practice = false, run = 0, s = null;
 
@@ -32,7 +33,7 @@ const shuffle = a => {
 async function start(isPractice) {
   const id = ++run;
   practice = isPractice;
-  s = {score:0, correct:0, total:0, combo:0, left:DURATION, since:null, queue:[], current:null, locked:true, fails:0};
+  s = {score:0, correct:0, total:0, since:null, number:1, queue:[], current:null, locked:true, fails:0};
   show("game");
   $("choices").replaceChildren();
   $("feedback").textContent = "";
@@ -57,17 +58,21 @@ function pool() {
 
 function question(id) {
   if (id !== run) return;
+  if (!practice && s.total >= QUESTIONS) return finish();
   if (!s.queue.length) {
+    if (!practice && s.total) return finish();   // 사진이 모자라면 같은 문제를 반복하지 않고 종료
     s.queue = shuffle(pool().slice());
     if (s.queue.length > 1 && s.queue[s.queue.length - 1] === s.current) s.queue.reverse();
   }
   const g = s.current = s.queue.pop();
   if (!g) { $("loading").textContent = "출제할 사진이 없어요."; return; }
   s.locked = true;
+  s.number = s.total + 1;
   $("feedback").textContent = "";
   $("next").hidden = true;
   $("credit").hidden = true;
   $("choices").replaceChildren();
+  updateStatus();
   $("loading").hidden = false;
   $("loading").textContent = "사진 불러오는 중…";
   const img = $("photo");
@@ -95,34 +100,27 @@ function question(id) {
   img.src = g.img;
 }
 
-function stopClock() {
-  if (s.since !== null) {
-    if (!practice) s.left -= performance.now() - s.since;
-    s.since = null;
-  }
-}
+// 맞히면 50점 + 남은 시간 비율만큼 최대 50점 (1점 단위)
+const pointsFor = ms => 50 + Math.round(50 * Math.max(0, LIMIT - ms) / LIMIT);
 
 function answer(id, v) {
   if (id !== run || s.locked) return;
-  stopClock();                      // 해설을 보는 동안은 시간이 멈춤
-  if (!practice && s.left <= 0) return finish();
+  const elapsed = performance.now() - s.since;
+  s.since = null;                   // 해설을 보는 동안은 시간이 멈춤
+  const timedOut = !practice && elapsed >= LIMIT;
+  if (timedOut) v = null;
   s.locked = true;
   const g = s.current, right = answerOf(g), ok = v === right;
   s.total++;
-  if (ok) {
-    s.correct++;
-    s.combo++;
-    s.score += (level === "easy" ? 100 : 150) + Math.min(s.combo - 1, 5) * 20;
-  } else {
-    s.combo = 0;
-    s.score = Math.max(0, s.score - 50);
-  }
+  const points = ok && !practice ? pointsFor(elapsed) : 0;
+  if (ok) s.correct++;
+  s.score += points;
   [...$("choices").children].forEach(b => {
     b.disabled = true;
     if (b.dataset.v === right) b.classList.add("correct");
     else if (b.dataset.v === v) b.classList.add("wrong");
   });
-  let text = (ok ? "⭕ 정답! " : "❌ 아쉬워요. ") + g.name + " — " + labelOf(right);
+  let text = (ok ? "⭕ 정답! " + (practice ? "" : `+${points}점 `) : timedOut ? "⏰ 시간 초과. " : "❌ 아쉬워요. ") + g.name + " — " + labelOf(right);
   if (practice) {
     text += ". " + HINTS[g.type] + (level === "hard" && g.sub ? " " + HINTS[g.sub.slice(-1)] : "") + (g.note ? " " + g.note : "");
     $("next").hidden = false;
@@ -130,21 +128,21 @@ function answer(id, v) {
   $("feedback").textContent = text;
   if (g.credit) { $("credit").href = g.credit; $("credit").hidden = false; }
   updateStatus();
-  if (!practice) setTimeout(() => question(id), 900);
+  if (!practice) setTimeout(() => question(id), 1200);
 }
 
 function timeLeft() {
-  return Math.max(0, s.left - (s.since === null ? 0 : performance.now() - s.since));
+  return s.since === null ? LIMIT : Math.max(0, LIMIT - (performance.now() - s.since));
 }
 function updateStatus() {
   $("status").textContent = practice
     ? `연습 ${s.correct}/${s.total} 정답`
-    : `⏱ ${Math.ceil(timeLeft() / 1000)}초 · ${s.score}점 · ${s.combo}연속`;
+    : `${s.number}/${QUESTIONS}번 · ⏱ ${(timeLeft() / 1000).toFixed(1)}초 · ${s.score}점`;
 }
 setInterval(() => {
   if (!s || practice || $("game").hidden) return;
   updateStatus();
-  if (s.since !== null && timeLeft() <= 0) finish();
+  if (s.since !== null && timeLeft() <= 0) answer(run, null);
 }, 100);
 
 function finish() {
