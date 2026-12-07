@@ -181,8 +181,8 @@ try {
   FIELDS.forEach(k => { if (saved[k]) $(k).value = saved[k]; });
 } catch (e) {}
 
-// 이름은 3글자까지 (한글 조합 중에 넘치는 글자도 잘라 냄)
-function trimName() { $("nick").value = Array.from($("nick").value).slice(0, 3).join(""); }
+// 학번/이름은 6글자까지 (한글 조합 중에 넘치는 글자도 잘라 냄)
+function trimName() { $("nick").value = Array.from($("nick").value).slice(0, 6).join(""); }
 $("nick").addEventListener("blur", trimName);
 $("nick").addEventListener("compositionend", trimName);
 
